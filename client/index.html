@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>third wave — global coffee</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;900&family=Noto+Sans+Arabic:wght@700&family=Noto+Sans+JP:wght@700&display=swap" rel="stylesheet">
+    <script type="module" src="/src/main.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="hero">
+            <h1>find a cafe</h1>
+
+            <!-- Draggable stickers, arranged around the title -->
+            <div class="svg-badge" style="--x: -6%; --y: 115%; --w: 2em;">
+                <img src="/badges/1.svg" alt="">
+            </div>
+            <div class="svg-badge" style="--x: -15%; --y: 22%; --w: 1.35em;">
+                <img src="/badges/2.svg" alt="">
+            </div>
+            <div class="svg-badge" style="--x: 76%; --y: -42%; --w: 1.3em;">
+                <img src="/badges/3.svg" alt="">
+            </div>
+            <div class="svg-badge" style="--x: 106%; --y: 22%; --w: 1.9em;">
+                <img src="/badges/4.svg" alt="">
+            </div>
+            <div class="svg-badge" style="--x: 104%; --y: 115%; --w: 1.9em;">
+                <img src="/badges/5.svg" alt="">
+            </div>
+            <div class="svg-badge" style="--x: 22%; --y: -45%; --w: 1.1em;">
+                <img src="/badges/6.svg" alt="">
+            </div>
+        </div>
+
+        <form class="search-box" id="search-form">
+            <input
+                type="text"
+                id="city_name"
+                name="city"
+                placeholder="enter a city"
+                autocomplete="off"
+            />
+            <button type="submit">search</button>
+            <div class="loading" id="loading">searching...</div>
+        </form>
+    </div>
+
+    <div class="result" id="result" role="status" aria-live="polite"></div>
+</body>
+</html>

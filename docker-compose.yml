@@ -1,25 +1,14 @@
-version: "3.8"
-
 services:
-  thirdwave-app:
-    build:
-      context: .
-      dockerfile: Dockerfile
+  app:
+    build: .
     ports:
-      - "5000:5000"
+      - "3000:3000"
     environment:
-      - FLASK_ENV=development
-      - GOOGLE_API_KEY=<your_google_api_key>
-    volumes:
-      - ./flask_app:/app
-    command: python /app/app.py
+      # Optional: read from your shell or a .env file next to this one.
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY:-}
 
   test:
     build:
       context: .
-      dockerfile: Dockerfile
-    environment:
-      - GOOGLE_API_KEY=<your_google_api_key>
-    volumes:
-      - ./flask_app:/app
-    command: pytest /app
+      target: build
+    command: npm test

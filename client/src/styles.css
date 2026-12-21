@@ -1,0 +1,248 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #ffffff;
+    font-family: Helvetica, Arial, sans-serif;
+    min-height: 100vh;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Main container */
+.container {
+    position: relative;
+    z-index: 1;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+}
+
+/* Title + stickers. The stickers are positioned relative to this box and
+   sized in em, so they stay arranged around the title at any screen size. */
+.hero {
+    position: relative;
+    display: inline-block;
+    font-size: clamp(3rem, 12vw, 9rem);
+    margin-bottom: 20px;
+}
+
+/* Main title */
+h1 {
+    font-size: 1em;
+    font-weight: 700;
+    text-align: center;
+    white-space: nowrap;
+    color: #000;
+    letter-spacing: -0.05em;
+    text-transform: lowercase;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    position: relative;
+    z-index: 5;
+}
+
+/* Search interface */
+.search-box {
+    width: 100%;
+    max-width: 350px;
+    margin-bottom: 60px;
+    position: relative;
+    z-index: 100;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 12px 20px;
+    font-size: 0.9rem;
+    border: 3px solid #000;
+    background: #fff;
+    font-family: Helvetica, Arial, sans-serif;
+    font-weight: 600;
+    text-align: center;
+    transition: all 0.3s ease;
+    text-transform: lowercase;
+    position: relative;
+    z-index: 100;
+    border-radius: 8px 10px 9px 11px;
+}
+
+input[type="text"]:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.2);
+}
+
+button {
+    width: 100%;
+    margin-top: 10px;
+    padding: 12px 20px;
+    font-size: 0.9rem;
+    font-family: Helvetica, Arial, sans-serif;
+    background: #000;
+    color: #fff;
+    border: 3px solid #000;
+    cursor: pointer;
+    font-weight: 600;
+    text-transform: lowercase;
+    position: relative;
+    z-index: 100;
+    border-radius: 9px 11px 10px 8px;
+    overflow: hidden;
+    transition: color 0.4s ease;
+}
+
+button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: #fff;
+    transition: left 0.4s ease;
+    z-index: -1;
+}
+
+button:hover {
+    color: #000;
+}
+
+button:hover::before {
+    left: 0;
+}
+
+/* SVG Badges: --x/--y place the badge's centre within .hero, --w sets its width */
+.svg-badge {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--w);
+    translate: -50% -50%;
+    cursor: move;
+    user-select: none;
+    z-index: 10;
+    height: auto;
+    animation: float 6s ease-in-out infinite;
+    touch-action: none;
+}
+
+.svg-badge img {
+    width: 100%;
+    height: auto;
+    display: block;
+    pointer-events: none;
+}
+
+/* Floating animations with different delays and durations */
+.svg-badge:nth-child(3) {
+    animation: float 7s ease-in-out infinite;
+    animation-delay: 0s;
+}
+
+.svg-badge:nth-child(4) {
+    animation: float 8s ease-in-out infinite;
+    animation-delay: -2s;
+}
+
+.svg-badge:nth-child(5) {
+    animation: float 6.5s ease-in-out infinite;
+    animation-delay: -4s;
+}
+
+.svg-badge:nth-child(6) {
+    animation: float 7.5s ease-in-out infinite;
+    animation-delay: -1s;
+}
+
+.svg-badge:nth-child(7) {
+    animation: float 6.8s ease-in-out infinite;
+    animation-delay: -3s;
+}
+
+.svg-badge:nth-child(8) {
+    animation: float 7.2s ease-in-out infinite;
+    animation-delay: -5s;
+}
+
+/* Pause (not stop) the float while dragging, so the badge doesn't jump when grabbed */
+.svg-badge.dragging,
+.svg-badge:active {
+    cursor: grabbing;
+    z-index: 100;
+    animation-play-state: paused;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+    25% {
+        transform: translate(10px, -15px) rotate(2deg);
+    }
+    50% {
+        transform: translate(-5px, -10px) rotate(-1deg);
+    }
+    75% {
+        transform: translate(-10px, -5px) rotate(1deg);
+    }
+}
+
+/* Loading */
+.loading {
+    display: none;
+    margin-top: 15px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: #000;
+    text-transform: lowercase;
+    position: relative;
+    z-index: 100;
+}
+
+.loading.active {
+    display: block;
+}
+
+/* Result */
+.result {
+    position: fixed;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #000;
+    color: #fff;
+    padding: 15px 30px;
+    border: 3px solid #000;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-align: center;
+    max-width: 80%;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 1000;
+    text-transform: lowercase;
+    border-radius: 20px 24px 22px 18px;
+}
+
+.result.show {
+    opacity: 1;
+}
+
+/* Instructions */
+.instructions {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #999;
+    text-align: right;
+    z-index: 5;
+    text-transform: lowercase;
+}
