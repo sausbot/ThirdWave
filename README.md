@@ -49,7 +49,7 @@ Without a key, the app tries three free OpenStreetMap services in turn and uses 
 2. [Photon](https://photon.komoot.io): an independent backup.
 3. [Overpass](https://wiki.openstreetmap.org/wiki/Overpass_API): the most complete, but its public servers are often busy. To use different servers (for example your own), set `OVERPASS_URLS` to a comma-separated list.
 
-Each city's results are cached for 10 minutes. These services are run for free by volunteers, so please be gentle: Nominatim allows at most [1 request per second](https://operations.osmfoundation.org/policies/nominatim/), and the app spaces out its requests to stay within that.
+Each city's results are cached for 10 minutes.
 
 ## Getting started
 
